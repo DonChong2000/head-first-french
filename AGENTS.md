@@ -20,6 +20,7 @@ An unofficial parody of O'Reilly's Head First series. The joke: programmers lear
   - **Workflow:** finish and review the English page first, then translate it with Gemini. Run `pwsh tools/translate.ps1 ch/NN-slug.html ...` (one Gemini job per page, run in parallel). How it works: copy the page to `C:\Users\chong\agy-handoff`, then run `agy -p` and tell it to read the page with its file tool only. Headless mode denies shell commands. Set `[Console]::OutputEncoding = UTF8` before capturing agy's stdout, or the Chinese comes back as CP437 mojibake. Keep the HTML between `<!doctype` and `</html>`.
   - **Later English fixes:** an English fix made after translation must be repeated by hand in the zh copy.
 - `tools/check.mjs`: must pass. It also fails if a ready chapter has no zh copy, because the 中文 switch would 404. `tools/shot.mjs <outdir> <pages...>` screenshots light/dark × desktop/phone.
+- **Shipping:** push every finished change to main without asking (Don, 2026-10-20; `claude.autopush` is on). Run `check.mjs`, make a Conventional Commit, run `git pull --rebase` (the remote often has newer style commits), then push, and report the hash in one line.
 
 ## Chapter shape (see ch/01-sounds.html)
 1. `p.chapter-no`, `h1`, `p.lede` (one-line hook)
